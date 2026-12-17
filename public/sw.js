@@ -1,4 +1,4 @@
-const CACHE = 'abuhabiba-shell-v3';
+const CACHE = 'abuhabiba-shell-v4';
 const SHELL = ['/', '/css/styles.css', '/js/config.js', '/js/storefront.js', '/manifest.webmanifest', '/pwa-192x192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));

@@ -5,7 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
-const fmt = (n) => Number(n || 0).toLocaleString('ar-EG', { maximumFractionDigits: 2 });
+const fmt = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const money = (n) => `${fmt(n)} ${CONFIG.currency}`;
 const toLatin = (s) => String(s || '').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0);
 const digitsOnly = (s) => toLatin(s).replace(/\D/g, '');
@@ -208,12 +208,12 @@ function filtered() {
 
 function buildCard(p) {
   const card = el(`<article class="card" tabindex="0"><div class="card-body"><h3>${esc(p.name)}</h3><p class="card-desc">${esc(p.description)}</p>
-    <div class="card-foot"><span class="price">${money(p.price)}</span><div class="card-actions"><button class="add-btn" data-add>＋ أضف للسلة</button><button class="buy-btn" data-buy>اطلب الآن</button></div></div></div></article>`);
+    <div class="card-foot"><span class="price">${money(p.price)}</span><div class="card-actions"><button class="add-btn" data-add aria-label="أضف للسلة">＋</button><button class="buy-btn" data-buy>اطلب الآن</button></div></div></div></article>`);
   const { stage } = buildStage(p.images, { tag: p.category });
   card.insertBefore(stage, card.firstChild);
   card.onclick = (e) => { if (e.target.closest('button')) return; openProduct(p); };
   card.onkeydown = (e) => { if (e.key === 'Enter') openProduct(p); };
-  $('[data-add]', card).onclick = (e) => { e.stopPropagation(); addToCart(cartItemFromProduct(p)); flash(e.currentTarget, 'تمت الإضافة ✓'); };
+  $('[data-add]', card).onclick = (e) => { e.stopPropagation(); addToCart(cartItemFromProduct(p)); flash(e.currentTarget, '✓'); };
   $('[data-buy]', card).onclick = (e) => { e.stopPropagation(); buyNow(cartItemFromProduct(p), 1); };
   return card;
 }
