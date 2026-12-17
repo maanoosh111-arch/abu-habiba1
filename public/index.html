@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ابو حبيبة - للمشويات</title>
+  <meta name="description" content="ابو حبيبة للمشويات — أشهى أنواع اللحوم المشوية على الفحم. اطلب الآن.">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="offline" class="offline-banner" hidden>أنت غير متصل بالإنترنت — بعض الميزات قد لا تعمل</div>
+  <div id="closedBanner" class="closed-banner" hidden></div>
+
+  <header class="hdr" id="hdr">
+    <div class="hdr-group">
+      <button class="icon-btn" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.3a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="badge" id="cartBadge" hidden>0</span></button>
+    </div>
+    <button class="brand-btn" id="brandBtn" aria-label="ابو حبيبة"><img id="brandLogo" alt="" referrerpolicy="no-referrer"><span class="brand-name" id="brandName"></span></button>
+    <div class="hdr-group hdr-end">
+      <button class="chip-btn" id="installBtn" hidden>تثبيت</button>
+      <button class="icon-btn" id="ordersBtn" aria-label="طلباتي"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="dot" id="ordersDot" hidden></span></button>
+    </div>
+  </header>
+
+  <div class="searchbar" id="searchbar">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="ابحث عن كفتة، كباب، ريش، صينية..." autocomplete="off">
+      <button id="searchClear" class="clear" hidden aria-label="مسح">✕</button>
+    </div>
+  </div>
+
+  <main id="app">
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-body">
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-sub">أصل المشويات على الفحم</p>
+        <p class="hero-desc">أشهى أنواع اللحوم الطازجة، متبلة بخلطتنا الخاصة ومشوية بعناية فائقة.</p>
+        <div class="hero-tags"><span>🔥 مشوي على الفحم</span><span id="heroDelivery">🛵 توصيل سريع</span></div>
+        <div class="hero-cta">
+          <button class="btn btn-gold" id="heroOrder">اطلب الآن</button>
+          <button class="btn btn-dark" id="heroMenu">تصفح المنيو</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="closedCard" class="closed-card" hidden></section>
+
+    <div id="catalogWrap">
+      <nav class="cats" id="catsBar" aria-label="الأقسام">
+        <div class="cats-scroll" id="cats"></div>
+      </nav>
+
+      <section class="deals" id="dealsSection" hidden>
+        <div class="sec-head"><h2>🔥 عرض اليوم</h2></div>
+        <div class="deal-viewport" id="dealViewport">
+          <div class="deal-track" id="dealTrack"></div>
+          <button class="nav-arrow prev" id="dealPrev" aria-label="السابق">‹</button>
+          <button class="nav-arrow next" id="dealNext" aria-label="التالي">›</button>
+        </div>
+        <div class="dots" id="dealDots"></div>
+      </section>
+
+      <section class="best" id="bestSection" hidden>
+        <div class="sec-head"><h2>الأكثر مبيعاً 🔥</h2><button class="link-btn" id="seeAll">عرض الكل</button></div>
+        <div class="best-row" id="bestRow"></div>
+      </section>
+
+      <section class="menu" id="menuSection">
+        <div class="sec-head">
+          <h2 id="menuTitle">المنيو</h2>
+          <button class="sync-btn" id="syncBtn" aria-label="تحديث المنيو"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg><span>تحديث</span></button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden></div>
+        <div class="loader" id="loader"><div class="spinner"></div></div>
+      </section>
+
+      <section class="promo" id="promo"></section>
+    </div>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="foot-brand"><img id="footLogo" alt="" referrerpolicy="no-referrer"><div><strong id="footName"></strong><p id="footTag"></p></div></div>
+    <div class="foot-tags" id="footTags"></div>
+    <div class="support-card">
+      <h3>خدمة العملاء والشكاوى</h3>
+      <div class="support-phone" id="supportPhone" dir="ltr"></div>
+      <div class="support-actions">
+        <button class="btn btn-outline" id="supportCopy">نسخ الرقم</button>
+        <a class="btn btn-wa" id="supportWa" target="_blank" rel="noopener"><img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1793917546/whatsapp-logo_kv0gdr.png" alt="" referrerpolicy="no-referrer"> واتساب</a>
+      </div>
+    </div>
+    <p class="copy" id="copy"></p>
+  </footer>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-nav="home" class="active"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+    <button data-nav="menu"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>المنيو</span></button>
+    <button data-nav="deals"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 2.3 3.3-.3.8 3.2 3 1.5-1.2 3.1 1.2 3.1-3 1.5-.8 3.2-3.3-.3L12 22l-2.4-2.3-3.3.3-.8-3.2-3-1.5L3.7 12 2.5 8.9l3-1.5.8-3.2 3.3.3z"/><path d="m9 15 6-6"/></svg><span>العروض</span></button>
+    <button data-nav="orders"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>الطلبات</span></button>
+    <button data-nav="contact"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>تواصل</span></button>
+  </nav>
+
+  <div class="install-banner" id="installBanner" hidden>
+    <img id="installLogo" alt="" referrerpolicy="no-referrer">
+    <div><strong>ثبّت التطبيق</strong><span>اطلب أسرع من شاشتك الرئيسية</span></div>
+    <button class="btn btn-gold sm" id="installGo">تثبيت</button>
+    <button class="x" id="installDismiss" aria-label="إغلاق">✕</button>
+  </div>
+
+  <!-- Product modal -->
+  <div class="modal-wrap" id="productModal" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="إغلاق">✕</button>
+      <div id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- My orders modal -->
+  <div class="modal-wrap" id="ordersModal" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="إغلاق">✕</button>
+      <h2 class="modal-title">طلباتي</h2>
+      <form class="lookup" id="lookupForm">
+        <input id="lookupPhone" type="tel" inputmode="tel" placeholder="رقم الهاتف لعرض كل طلباتك">
+        <button class="btn btn-gold sm" type="submit">عرض</button>
+      </form>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <!-- iOS install guide -->
+  <div class="modal-wrap" id="iosModal" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="modal small" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="إغلاق">✕</button>
+      <h2 class="modal-title">تثبيت على iPhone</h2>
+      <ol class="ios-steps">
+        <li>اضغط على زر المشاركة <b>⬆︎</b> في متصفح Safari.</li>
+        <li>اختر <b>"إضافة إلى الشاشة الرئيسية"</b>.</li>
+        <li>اضغط <b>"إضافة"</b> وستجد التطبيق على شاشتك.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Cart / checkout drawer -->
+  <div class="drawer-wrap" id="drawer" hidden>
+    <div class="backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="السلة">
+      <div class="drawer-head">
+        <button class="icon-btn" id="drawerBack" hidden aria-label="رجوع">›</button>
+        <h2 id="drawerTitle">السلة</h2>
+        <button class="icon-btn" id="drawerClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="steps" id="steps"><i></i><i></i><i></i></div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="/js/storefront.js"></script>
+</body>
+</html>

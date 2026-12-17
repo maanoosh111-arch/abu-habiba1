@@ -1,0 +1,6 @@
+{
+  "name": "ابو حبيبة - للمشويات",
+  "description": "مطعم مشويات طازجة - متجر إلكتروني لطلبات المشويات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>مرحّل واتساب — ابو حبيبة</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <section id="login" class="login" hidden>
+    <form class="login-card" id="loginForm">
+      <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png" alt="" referrerpolicy="no-referrer">
+      <h1 id="loginTitle">دخول المدير</h1>
+      <p id="loginHint" class="muted">أدخل رمز الدخول (PIN)</p>
+      <input id="pin" type="password" placeholder="الرمز" required>
+      <input id="pin2" type="password" placeholder="تأكيد الرمز" hidden>
+      <div id="loginErr" class="err-box" hidden></div>
+      <button class="btn btn-gold block" id="loginBtn" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <header class="a-hdr">
+      <div class="a-brand"><img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png" alt="" referrerpolicy="no-referrer"><strong>مرحّل واتساب</strong></div>
+      <div class="a-chips"><span class="chip" id="chipMode">...</span><a class="chip btn-chip" href="/887chef999">لوحة الطلبات</a><button class="chip btn-chip" id="logoutBtn">خروج</button></div>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button data-tab="conn" class="on">الاتصال</button>
+      <button data-tab="queue">الطابور والسجلات</button>
+      <button data-tab="phones">الأرقام</button>
+      <button data-tab="webhook">Webhook / API</button>
+    </nav>
+    <main class="a-main">
+      <section id="tab-conn">
+        <div class="panel-card">
+          <h3>حالة الإرسال</h3>
+          <p id="modeText"></p>
+          <div class="pre" id="modeHelp"></div>
+        </div>
+        <form class="panel-card" id="testForm">
+          <h3>إرسال رسالة اختبار فورية</h3>
+          <div class="field"><label>رقم المستلم (اتركه فارغاً لاستخدام رقم المستلم المحفوظ)</label><input id="tTo" dir="ltr" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label>الرسالة</label><textarea id="tMsg" rows="2">رسالة اختبار من نظام طلبات ابو حبيبة ✅</textarea></div>
+          <button class="btn btn-gold" type="submit">إرسال</button>
+          <a class="btn btn-wa" id="tLink" target="_blank" rel="noopener" hidden>فتح واتساب لإرسال الرسالة</a>
+        </form>
+      </section>
+
+      <section id="tab-queue" hidden>
+        <div class="stat-grid" id="stats"></div>
+        <div class="toolbar"><input id="qSearch" placeholder="بحث برقم الطلب..." style="max-width:260px"><div class="pills" id="qFilter" style="margin:0"></div></div>
+        <div class="table-wrap"><table class="tbl" id="qTbl"></table></div>
+        <div class="panel-card" style="margin-top:14px"><h3>آخر الأحداث</h3><div class="pre" id="events"></div></div>
+      </section>
+
+      <section id="tab-phones" hidden>
+        <form class="panel-card" id="phonesForm">
+          <h3>إعداد الأرقام</h3>
+          <div class="field"><label>رقم المُرسِل</label><input id="pSender" dir="ltr" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label>رقم المستلم (يصله إشعار كل طلب)</label><input id="pRecipient" dir="ltr" placeholder="01xxxxxxxxx"></div>
+          <div class="field"><label>رمز الدولة الافتراضي</label><input id="pCc" dir="ltr" placeholder="20"></div>
+          <p class="muted">JID المستلم: <code class="k" id="pJid">—</code></p>
+          <button class="btn btn-gold" type="submit">حفظ</button>
+        </form>
+      </section>
+
+      <section id="tab-webhook" hidden>
+        <div class="panel-card">
+          <h3>مفتاح Webhook</h3>
+          <p class="muted">يُخزَّن المفتاح مُشفَّراً (SHA-256) ويُعرض مرة واحدة فقط عند توليده.</p>
+          <p>الحالة: <b id="secState"></b></p>
+          <button class="btn btn-gold" id="genSecret">توليد مفتاح جديد</button>
+          <div id="secBox" class="pre" hidden style="margin-top:10px"></div>
+        </div>
+        <div class="panel-card">
+          <h3>واجهة الطلبات الخارجية</h3>
+          <p><code class="k" id="epUrl"></code></p>
+          <div class="pre" dir="ltr" style="text-align:left">POST /887med-link999/api/orders
+X-Webhook-Secret: &lt;secret&gt;
+Content-Type: application/json
+
+{
+  "orderId": "ORD-2001",
+  "customerName": "أحمد",
+  "phone": "01000000000",
+  "address": "القاهرة",
+  "items": [{ "name": "كفتة", "qty": 2, "price": 120 }],
+  "total": 240,
+  "paymentMethod": "cod",
+  "notes": ""
+}
+
+→ 202 Accepted | 409 duplicate orderId | 401 bad secret | 422 validation</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <script type="module" src="/js/med-link.js"></script>
+</body>
+</html>

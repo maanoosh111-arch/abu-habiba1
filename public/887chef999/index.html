@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>لوحة المطعم — ابو حبيبة</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <!-- login -->
+  <section id="login" class="login" hidden>
+    <form class="login-card" id="loginForm">
+      <img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png" alt="" referrerpolicy="no-referrer">
+      <h1 id="loginTitle">دخول المدير</h1>
+      <p id="loginHint" class="muted">أدخل رمز الدخول (PIN)</p>
+      <input id="pin" type="password" inputmode="text" autocomplete="current-password" placeholder="الرمز" required>
+      <input id="pin2" type="password" placeholder="تأكيد الرمز" hidden>
+      <div id="loginErr" class="err-box" hidden></div>
+      <button class="btn btn-gold block" id="loginBtn" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <header class="a-hdr">
+      <div class="a-brand"><img src="https://res.cloudinary.com/h74mxqsb/image/upload/v1797431281/929644035_1097474529922587_536819366780547560_n-Photoroom_begrbh.png" alt="" referrerpolicy="no-referrer"><strong>لوحة التحكم</strong></div>
+      <div class="a-chips">
+        <span class="chip" id="chipStore">...</span>
+        <a class="chip" id="chipWa" href="/887med-link999" title="واتساب">واتساب ...</a>
+        <button class="chip btn-chip" id="muteBtn">🔔 الصوت</button>
+        <a class="chip btn-chip" href="/" target="_blank">المتجر ↗</a>
+        <button class="chip btn-chip" id="logoutBtn">خروج</button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button data-tab="orders" class="on">الطلبات <b id="cntOrders">0</b></button>
+      <button data-tab="archive">الأرشيف</button>
+      <button data-tab="sales">المبيعات والأرباح</button>
+      <button data-tab="settings">الإعدادات</button>
+      <button data-tab="deals">عرض اليوم</button>
+    </nav>
+
+    <main class="a-main">
+      <section id="tab-orders">
+        <div class="pills" id="pills"></div>
+        <div class="o-grid" id="ordersGrid"></div>
+      </section>
+
+      <section id="tab-archive" hidden>
+        <div class="toolbar">
+          <label class="chk"><input type="checkbox" id="selAll"> تحديد الكل</label>
+          <button class="btn btn-danger sm" id="bulkDel">حذف المحدد</button>
+          <button class="btn btn-outline sm" id="clearArch">مسح كل الأرشيف</button>
+        </div>
+        <div class="table-wrap"><table class="tbl" id="archTbl"></table></div>
+      </section>
+
+      <section id="tab-sales" hidden>
+        <div class="toolbar">
+          <div class="pills" id="periods"></div>
+          <button class="btn btn-outline sm" id="resetProfit">تصفير عداد الأرباح</button>
+        </div>
+        <p class="muted" id="resetNote"></p>
+        <div class="kpis" id="kpis"></div>
+        <div class="pills" id="subTabs"><button data-sub="orders" class="on">الطلبات المكتملة</button><button data-sub="items">سجل المنتجات المباعة</button></div>
+        <div class="table-wrap"><table class="tbl" id="salesTbl"></table></div>
+      </section>
+
+      <section id="tab-settings" hidden>
+        <div class="panel-card">
+          <h3>حالة المتجر</h3>
+          <div class="sw-row"><span>المتجر <b id="openLbl"></b></span><label class="switch"><input type="checkbox" id="swOpen"><i></i></label></div>
+          <div class="sw-row"><span>الفتح والإغلاق التلقائي حسب المواعيد</span><label class="switch"><input type="checkbox" id="swAuto"><i></i></label></div>
+          <p class="muted" id="autoNote" hidden>التحكم اليدوي مقفل لأن الجدولة التلقائية مفعلة.</p>
+          <p class="muted">عند الإغلاق (يدوياً أو تلقائياً) يتم مسح أرشيف الطلبات تلقائياً.</p>
+        </div>
+        <div class="panel-card">
+          <h3>المنطقة الزمنية</h3>
+          <button class="tz-btn" id="tzBtn"><span id="tzLabel"></span><b id="tzClock"></b></button>
+          <div class="tz-pick" id="tzPick" hidden>
+            <div class="field"><label>الدولة</label><select id="tzCountry"></select></div>
+            <div class="field"><label id="tzCityLbl">المحافظة</label><select id="tzCity"></select></div>
+          </div>
+        </div>
+        <form class="panel-card" id="settingsForm">
+          <h3>إعدادات المتجر</h3>
+          <div class="two">
+            <div class="field"><label>وقت الفتح</label><input id="sOpen" placeholder="11:00 ص"></div>
+            <div class="field"><label>وقت الإغلاق</label><input id="sClose" placeholder="04:00 ص"></div>
+          </div>
+          <div class="two">
+            <div class="field"><label>رسوم التوصيل (ج.م)</label><input id="sFee" type="number" min="0" step="0.5"></div>
+            <div class="field"><label>رقم التحويل (محفظة / إنستا باي)</label><input id="sTransfer" dir="ltr"></div>
+          </div>
+          <div class="field"><label>رقم خدمة العملاء والشكاوى</label><input id="sSupport" dir="ltr"></div>
+          <div class="field"><label>ملاحظة للعملاء عند الإغلاق</label><textarea id="sNote" rows="2"></textarea></div>
+          <button class="btn btn-gold" type="submit">حفظ الإعدادات</button>
+          <span class="muted" id="saveState"></span>
+        </form>
+        <div class="panel-card">
+          <div class="toolbar"><h3>معاينة المنيو (Google Sheets)</h3><button class="btn btn-outline sm" id="refreshCat">تحديث من Google Sheets</button></div>
+          <div class="table-wrap"><table class="tbl" id="catTbl"></table></div>
+        </div>
+      </section>
+
+      <section id="tab-deals" hidden>
+        <form class="panel-card" id="dealForm">
+          <h3>نشر عرض اليوم</h3>
+          <div class="field"><label>صورة العرض (رفع أو رابط)</label>
+            <label class="file-btn">📷 رفع صورة<input type="file" id="dImgFile" accept="image/*"></label>
+            <input id="dImgUrl" placeholder="أو الصق رابط الصورة https://..." dir="ltr" style="margin-top:6px">
+            <img id="dPrev" class="deal-prev" alt="" hidden referrerpolicy="no-referrer">
+          </div>
+          <div class="field"><label>اسم العرض</label><input id="dName" required></div>
+          <div class="field"><label>وصف العرض</label><textarea id="dDesc" rows="2" required></textarea></div>
+          <div class="two">
+            <div class="field"><label>سعر العرض</label><input id="dPrice" type="number" min="1" step="0.5" required></div>
+            <div class="field"><label>السعر الأصلي (بدلاً من)</label><input id="dOrig" type="number" min="1" step="0.5" required></div>
+          </div>
+          <div class="field"><label>المدة بالساعات (0.25 – 720)</label><input id="dHours" type="number" min="0.25" max="720" step="0.25" required></div>
+          <div id="dErr" class="err-box" hidden></div>
+          <button class="btn btn-gold" type="submit">نشر العرض</button>
+        </form>
+        <div class="panel-card"><h3>العروض النشطة</h3><div id="dealsActive"></div></div>
+        <div class="panel-card"><div class="toolbar"><h3>أرشيف العروض</h3><button class="btn btn-outline sm" id="clearDeals">مسح الأرشيف</button></div><div class="table-wrap"><table class="tbl" id="dealsArch"></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- modals -->
+  <div class="modal-wrap" id="rcModal" hidden><div class="backdrop" data-close></div><div class="modal"><button class="modal-x" data-close>✕</button><h2 class="modal-title" id="rcTitle">الإيصال</h2><div id="rcBody" class="center"></div></div></div>
+  <div class="modal-wrap" id="rjModal" hidden><div class="backdrop" data-close></div><div class="modal small"><button class="modal-x" data-close>✕</button><h2 class="modal-title">رفض الطلب</h2><div class="field"><label>سبب الرفض (مطلوب)</label><textarea id="rjReason" rows="3"></textarea></div><button class="btn btn-danger block" id="rjOk">تأكيد الرفض</button></div></div>
+  <div id="printArea"></div>
+  <div class="toasts" id="toasts"></div>
+  <script type="module" src="/js/chef.js"></script>
+</body>
+</html>
