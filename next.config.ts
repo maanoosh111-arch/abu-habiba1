@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
   poweredByHeader: false,
   async rewrites() {
     return {
@@ -14,7 +13,6 @@ const nextConfig: NextConfig = {
         { source: "/887med-link999/api/orders", destination: "/api/relay/orders" },
       ],
       afterFiles: [],
-      // Clean product URLs (/{slug}) fall back to the storefront shell.
       fallback: [{ source: "/:slug([a-zA-Z0-9-]+)", destination: "/index.html" }],
     };
   },
